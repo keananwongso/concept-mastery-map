@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 // Represents a concept (topic or subtopic) with a name, confidence level,
 // and links to prerequisite concepts
-
 public class Concept {
     private String name;
     private int confidence; // scale of 1-5
@@ -13,46 +12,47 @@ public class Concept {
     // EFFECTS: constructs a concept with given name and confidence level (1-5);
     // initializes empty list of prerequisites
     public Concept(String name, int confidence) {
-        // TODO
+        this.name = name;
+        this.confidence = confidence;
+        this.prerequisites = new ArrayList<>();
     }
 
     // EFFECTS: returns the name of this concept
     public String getName() {
-        return null; // stub
+        return name;
     }
 
     // EFFECTS: returns the confidence level of this concept
     public int getConfidence() {
-        return 0; // stub
+        return confidence;
     }
 
     // REQUIRES: confidence is between 1 and 5 inclusive
     // MODIFIES: this
     // EFFECTS: sets the confidence level of this concept
     public void setConfidence(int confidence) {
-        // stub
+        this.confidence = confidence;
     }
 
     // MODIFIES: this
     // EFFECTS: adds prereq to the list of prerequisites for this concept
     public void addPrerequisite(Concept prereq) {
-        // stub
+        prerequisites.add(prereq);
     }
 
     // EFFECTS: returns the list of prerequisite concepts
     public ArrayList<Concept> getPrerequisites() {
-        return null; // stub
+        return prerequisites;
     }
 
     // EFFECTS: returns true if confidence is less than 3, false otherwise
     public boolean isLowConfidence() {
-        return false; // stub
+        return confidence < 3;
     }
 
     // EFFECTS: returns true if confidence is greater than or equal to 3, false
     // otherwise
     public boolean isHighConfidence() {
-        return false; // stub
+        return confidence >= 3;
     }
-
 }
