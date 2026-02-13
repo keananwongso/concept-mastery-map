@@ -8,34 +8,48 @@ public class ConceptMap {
 
     // EFFECTS: constructs an empty concept map
     public ConceptMap() {
-        // stub
+        this.concepts = new ArrayList<>();
     }
 
     // MODIFIES: this
     // EFFECTS: adds the given concept to the map
     public void addConcept(Concept concept) {
-        // stub
+        concepts.add(concept);
     }
 
     // MODIFIES: this
     // EFFECTS: removes the concept with the given name from the map
     public void removeConcept(String name) {
-        // stub
+        Concept toRemove = findConceptByName(name);
+        if (toRemove != null) {
+            concepts.remove(toRemove);
+        }
     }
 
     // EFFECTS: returns the list of all concepts in the map
     public ArrayList<Concept> getAllConcepts() {
-        return null; // stub
+        return concepts;
     }
 
     // EFFECTS: returns the concept with the given name, or null if not found
     public Concept findConceptByName(String name) {
-        return null; // stub
+        for (Concept c : concepts) {
+            if (c.getName().equals(name)) {
+                return c;
+            }
+        }
+        return null;
     }
 
     // EFFECTS: returns a list of all concepts with confidence less than 3
     public ArrayList<Concept> getLowConfidenceConcepts() {
-        return null; // stub
+        ArrayList<Concept> lowConfConcepts = new ArrayList<>();
+        for (Concept c : concepts) {
+            if (c.isLowConfidence()) {
+                lowConfConcepts.add(c);
+            }
+        }
+        return lowConfConcepts;
     }
 
     // MODIFIES: this
@@ -43,11 +57,16 @@ public class ConceptMap {
     // then adds prereqName as a prerequisite to conceptName;
     // if either concept is not found, does nothing
     public void linkConcepts(String conceptName, String prereqName) {
-        // stub
+        Concept concept = findConceptByName(conceptName);
+        Concept prereq = findConceptByName(prereqName);
+
+        if (concept != null && prereq != null) {
+            concept.addPrerequisite(prereq);
+        }
     }
 
     // EFFECTS: returns the number of concepts in the map
     public int getNumberOfConcepts() {
-        return 0; // stub
+        return concepts.size();
     }
 }

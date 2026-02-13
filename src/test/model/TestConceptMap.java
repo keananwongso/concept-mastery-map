@@ -85,11 +85,11 @@ public class TestConceptMap {
 
     @Test
     public void testFindConceptByNameExists() {
-    map.addConcept(limits);
-    
-    Concept found = map.findConceptByName("Limits");
-    assertEquals("Limits", found.getName());
-    assertEquals(4, found.getConfidence());
+        map.addConcept(limits);
+
+        Concept found = map.findConceptByName("Limits");
+        assertEquals("Limits", found.getName());
+        assertEquals(4, found.getConfidence());
     }
 
     @Test
@@ -102,7 +102,7 @@ public class TestConceptMap {
 
     @Test
     public void testGetLowConfidenceConceptsNone() {
-        map.addConcept(limits);    // confidence 4
+        map.addConcept(limits); // confidence 4
         map.addConcept(functions); // confidence 5
 
         assertEquals(0, map.getLowConfidenceConcepts().size());
@@ -111,8 +111,8 @@ public class TestConceptMap {
     @Test
     public void testGetLowConfidenceConceptsSome() {
         map.addConcept(derivatives); // confidence 2 (low)
-        map.addConcept(limits);      // confidence 4 (high)
-        map.addConcept(functions);   // confidence 5 (high)
+        map.addConcept(limits); // confidence 4 (high)
+        map.addConcept(functions); // confidence 5 (high)
 
         assertEquals(1, map.getLowConfidenceConcepts().size());
         assertTrue(map.getLowConfidenceConcepts().contains(derivatives));
