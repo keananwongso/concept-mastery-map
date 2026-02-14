@@ -1,4 +1,4 @@
-# My Personal Project | Concept Mastery Map
+# Concept Mastery Map
 
 ## Overview
 
@@ -16,3 +16,4 @@ I want to explore how representing learning as a connected progression can help 
 - As a user, I want to update a concept's confidence level
 - As a user, I want to link a concept to its prerequisite concepts
 - As a user, I want to identify concepts with low confidence so I know what to review
+- As a user, I want to view a concept's prerequisites so I can see what topics it builds on
