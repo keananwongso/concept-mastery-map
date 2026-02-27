@@ -2,7 +2,7 @@ package model;
 
 import java.util.ArrayList;
 import org.json.JSONObject;
-import org.json.JSONArray; 
+import org.json.JSONArray;
 
 // Represents a collection of concepts forming a learning progression map
 public class ConceptMap {
@@ -70,5 +70,21 @@ public class ConceptMap {
     // EFFECTS: returns the number of concepts in the map
     public int getNumberOfConcepts() {
         return concepts.size();
+    }
+
+    // EFFECTS: returns this concept map as a JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("concepts", conceptsToJson());
+        return json;
+    }
+
+    // EFFECTS: returns concepts in this map as a JSON array
+    private JSONArray conceptsToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Concept c : concepts) {
+            jsonArray.put(c.toJson());
+        }
+        return jsonArray;
     }
 }

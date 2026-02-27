@@ -1,8 +1,8 @@
 package model;
 
 import java.util.ArrayList;
-import org.json.JSONObject; 
-import org.json.JSONArray; 
+import org.json.JSONObject;
+import org.json.JSONArray;
 
 // Represents a concept (topic or subtopic) with a name, confidence level,
 // and links to prerequisite concepts
@@ -56,5 +56,23 @@ public class Concept {
     // otherwise
     public boolean isHighConfidence() {
         return confidence >= 3;
+    }
+
+    // EFFECTS: returns this concept as a JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("confidence", confidence);
+        json.put("prerequisites", prerequisitesToJson());
+        return json;
+    }
+
+    // EFFECTS: returns prerequisites as a JSON array of names
+    public JSONArray prerequisitesToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Concept prereq : prerequisites) {
+            jsonArray.put(prereq.getName());
+        }
+        return jsonArray;
     }
 }
