@@ -1,6 +1,8 @@
 package model;
 
 import java.util.ArrayList;
+import org.json.JSONObject; 
+import org.json.JSONArray; 
 
 // Represents a concept (topic or subtopic) with a name, confidence level,
 // and links to prerequisite concepts
