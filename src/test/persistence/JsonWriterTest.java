@@ -48,7 +48,7 @@ public class JsonWriterTest {
             Concept derivatives = new Concept("Derivatives", 2);
             Concept limits = new Concept("Limits", 4);
             Concept functions = new Concept("Functions", 5);
-            
+
             cm.addConcept(derivatives);
             cm.addConcept(limits);
             cm.addConcept(functions);
@@ -62,12 +62,12 @@ public class JsonWriterTest {
             JsonReader reader = new JsonReader("./data/testWriterGeneralConceptMap.json");
             cm = reader.read();
             assertEquals(3, cm.getNumberOfConcepts());
-            
+
             Concept loadedDerivatives = cm.findConceptByName("Derivatives");
             assertNotNull(loadedDerivatives);
             assertEquals(2, loadedDerivatives.getConfidence());
             assertEquals(1, loadedDerivatives.getPrerequisites().size());
-            
+
             Concept loadedLimits = cm.findConceptByName("Limits");
             assertNotNull(loadedLimits);
             assertEquals(4, loadedLimits.getConfidence());
