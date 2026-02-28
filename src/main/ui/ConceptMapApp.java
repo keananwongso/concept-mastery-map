@@ -3,11 +3,14 @@ package ui;
 import model.Concept;
 import model.ConceptMap;
 import java.util.Scanner;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
+@ExcludeFromJacocoGeneratedReport
 // Console-based user interface for the Concept Mastery Map application
 public class ConceptMapApp {
     private ConceptMap conceptMap;
