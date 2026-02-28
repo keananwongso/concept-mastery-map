@@ -3,16 +3,25 @@ package ui;
 import model.Concept;
 import model.ConceptMap;
 import java.util.Scanner;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 
 // Console-based user interface for the Concept Mastery Map application
 public class ConceptMapApp {
     private ConceptMap conceptMap;
     private Scanner input;
+    private static final String JSON_STORE = "./data/conceptmap.json";
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     // EFFECTS: runs the concept map application
     public ConceptMapApp() {
         conceptMap = new ConceptMap();
         input = new Scanner(System.in);
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         runApp();
     }
 
@@ -44,6 +53,8 @@ public class ConceptMapApp {
         System.out.println("u -> update confidence");
         System.out.println("l -> link concepts");
         System.out.println("s -> show low confidence concepts");
+        System.out.println("save -> save concept map to file");
+        System.out.println("load -> load concept map from file");
         System.out.println("q -> quit");
     }
 
@@ -62,6 +73,10 @@ public class ConceptMapApp {
             linkConcepts();
         } else if (command.equals("s")) {
             showLowConfidence();
+        } else if (command.equals("save")) {
+            saveConceptMap();
+        } else if (command.equals("load")) {
+            loadConceptMap();
         } else {
             System.out.println("Invalid selection.");
         }
@@ -155,6 +170,29 @@ public class ConceptMapApp {
             for (Concept c : conceptMap.getLowConfidenceConcepts()) {
                 System.out.println("- " + c.getName() + " (confidence: " + c.getConfidence() + ")");
             }
+        }
+    }
+
+    // EFFECTS: saves the concept map to file
+    private void saveConceptMap() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(conceptMap);
+            jsonWriter.close();
+            System.out.println("Saved concept map to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads concept map from file
+    private void loadConceptMap() {
+        try {
+            conceptMap = jsonReader.read();
+            System.out.println("Loaded concept map from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
         }
     }
 }
