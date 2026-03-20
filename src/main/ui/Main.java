@@ -6,6 +6,6 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 public class Main {
     // Main class to start Concept Mastery Map
     public static void main(String[] args) {
-        new ConceptMapApp();
+        new ConceptMapUI();
     }
 }
