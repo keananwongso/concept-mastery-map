@@ -13,6 +13,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 
 // Main JFrame for the Concept Mastery Map GUI application
+// WindowAdapter pattern based on AlarmSystem: https://github.students.cs.ubc.ca/CPSC210/AlarmSystem
 @ExcludeFromJacocoGeneratedReport
 public class ConceptMapUI extends JFrame {
 
