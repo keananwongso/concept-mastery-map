@@ -51,7 +51,10 @@ public class ConceptListPanel extends JPanel implements ActionListener {
         linkButton.addActionListener(this);
         JButton viewPrereqButton = new JButton("View Prerequisites");
         viewPrereqButton.addActionListener(this);
+        JButton deleteButton = new JButton("Delete Concept");
+        deleteButton.addActionListener(this);
         buttonPanel.add(addButton);
+        buttonPanel.add(deleteButton);
         buttonPanel.add(linkButton);
         buttonPanel.add(viewPrereqButton);
         add(buttonPanel, BorderLayout.SOUTH);
@@ -66,6 +69,8 @@ public class ConceptListPanel extends JPanel implements ActionListener {
             handleLinkConcepts();
         } else if (e.getActionCommand().equals("View Prerequisites")) {
             handleViewPrerequisites();
+        } else if (e.getActionCommand().equals("Delete Concept")) {
+            handleDeleteConcept();
         }
     }
 
@@ -88,6 +93,25 @@ public class ConceptListPanel extends JPanel implements ActionListener {
         Concept concept = new Concept(name.trim(), Integer.parseInt(levelStr));
         parent.getConceptMap().addConcept(concept);
         parent.refresh();
+    }
+
+    // MODIFIES: parent's concept map
+    // EFFECTS: removes the selected concept from the concept map and refreshes;
+    //          warns the user if no concept is selected;
+    //          notes that the concept may still be referenced as a prerequisite elsewhere
+    private void handleDeleteConcept() {
+        String selected = getSelectedConcept();
+        if (selected == null) {
+            JOptionPane.showMessageDialog(parent, "Please select a concept from the list first.");
+            return;
+        }
+        int confirm = JOptionPane.showConfirmDialog(parent,
+                "Delete \"" + selected + "\"?\nNote: it may still be referenced as a prerequisite elsewhere.",
+                "Delete Concept", JOptionPane.YES_NO_OPTION);
+        if (confirm == JOptionPane.YES_OPTION) {
+            parent.getConceptMap().removeConcept(selected);
+            parent.refresh();
+        }
     }
 
     // MODIFIES: parent's concept map
