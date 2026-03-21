@@ -7,6 +7,10 @@ import persistence.JsonWriter;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 
 // Main JFrame for the Concept Mastery Map GUI application
 @ExcludeFromJacocoGeneratedReport
@@ -27,18 +31,62 @@ public class ConceptMapUI extends JFrame {
         conceptMap = new ConceptMap();
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
+        promptLoad();
         initializeFrame();
         initializePanels();
         setVisible(true);
     }
 
     // MODIFIES: this
-    // EFFECTS: configures the main JFrame properties and layout
+    // EFFECTS: configures the main JFrame properties and layout;
+    //          adds a window listener to prompt save on close
     private void initializeFrame() {
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setSize(WIDTH, HEIGHT);
         setLayout(new BorderLayout());
         setLocationRelativeTo(null);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                promptSave();
+                System.exit(0);
+            }
+        });
+    }
+
+    // MODIFIES: this
+    // EFFECTS: prompts user to load concept map from file on startup;
+    //          if confirmed, loads from JSON_STORE and updates the concept map
+    private void promptLoad() {
+        int choice = JOptionPane.showConfirmDialog(null,
+                "Would you like to load your saved concept map?",
+                "Load Concept Map", JOptionPane.YES_NO_OPTION);
+        if (choice == JOptionPane.YES_OPTION) {
+            try {
+                conceptMap = jsonReader.read();
+                JOptionPane.showMessageDialog(null, "Concept map loaded successfully!");
+            } catch (IOException e) {
+                JOptionPane.showMessageDialog(null, "Could not load from: " + JSON_STORE);
+            }
+        }
+    }
+
+    // EFFECTS: prompts user to save concept map to file on exit;
+    //          if confirmed, writes concept map to JSON_STORE
+    private void promptSave() {
+        int choice = JOptionPane.showConfirmDialog(this,
+                "Would you like to save your concept map?",
+                "Save Concept Map", JOptionPane.YES_NO_OPTION);
+        if (choice == JOptionPane.YES_OPTION) {
+            try {
+                jsonWriter.open();
+                jsonWriter.write(conceptMap);
+                jsonWriter.close();
+                JOptionPane.showMessageDialog(this, "Concept map saved successfully!");
+            } catch (FileNotFoundException e) {
+                JOptionPane.showMessageDialog(this, "Could not save to: " + JSON_STORE);
+            }
+        }
     }
 
     // MODIFIES: this
