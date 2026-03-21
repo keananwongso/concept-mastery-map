@@ -21,6 +21,7 @@ public class JsonWriterTest {
             writer.open();
             fail("IOException was expected");
         } catch (FileNotFoundException e) {
+            // expected
         }
     }
 
@@ -45,34 +46,30 @@ public class JsonWriterTest {
     public void testWriterGeneralConceptMap() {
         try {
             ConceptMap cm = new ConceptMap();
-            Concept derivatives = new Concept("Derivatives", 2);
-            Concept limits = new Concept("Limits", 4);
-            Concept functions = new Concept("Functions", 5);
-
-            cm.addConcept(derivatives);
-            cm.addConcept(limits);
-            cm.addConcept(functions);
+            cm.addConcept(new Concept("Derivatives", 2));
+            cm.addConcept(new Concept("Limits", 4));
+            cm.addConcept(new Concept("Functions", 5));
             cm.linkConcepts("Derivatives", "Limits");
-
             JsonWriter writer = new JsonWriter("./data/testWriterGeneralConceptMap.json");
             writer.open();
             writer.write(cm);
             writer.close();
-
-            JsonReader reader = new JsonReader("./data/testWriterGeneralConceptMap.json");
-            cm = reader.read();
-            assertEquals(3, cm.getNumberOfConcepts());
-
-            Concept loadedDerivatives = cm.findConceptByName("Derivatives");
-            assertNotNull(loadedDerivatives);
-            assertEquals(2, loadedDerivatives.getConfidence());
-            assertEquals(1, loadedDerivatives.getPrerequisites().size());
-
-            Concept loadedLimits = cm.findConceptByName("Limits");
-            assertNotNull(loadedLimits);
-            assertEquals(4, loadedLimits.getConfidence());
+            assertWriterGeneralConceptMap();
         } catch (IOException e) {
             fail("Exception should not have been thrown");
         }
+    }
+
+    private void assertWriterGeneralConceptMap() throws IOException {
+        JsonReader reader = new JsonReader("./data/testWriterGeneralConceptMap.json");
+        ConceptMap cm = reader.read();
+        assertEquals(3, cm.getNumberOfConcepts());
+        Concept loadedDerivatives = cm.findConceptByName("Derivatives");
+        assertNotNull(loadedDerivatives);
+        assertEquals(2, loadedDerivatives.getConfidence());
+        assertEquals(1, loadedDerivatives.getPrerequisites().size());
+        Concept loadedLimits = cm.findConceptByName("Limits");
+        assertNotNull(loadedLimits);
+        assertEquals(4, loadedLimits.getConfidence());
     }
 }

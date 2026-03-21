@@ -19,6 +19,7 @@ public class JsonReaderTest {
             ConceptMap cm = reader.read();
             fail("IOException expected");
         } catch (IOException e) {
+            // expected
         }
     }
 
@@ -39,18 +40,18 @@ public class JsonReaderTest {
         try {
             ConceptMap cm = reader.read();
             assertEquals(3, cm.getNumberOfConcepts());
-            
+
             Concept derivatives = cm.findConceptByName("Derivatives");
             assertNotNull(derivatives);
             assertEquals(2, derivatives.getConfidence());
             assertEquals(1, derivatives.getPrerequisites().size());
             assertEquals("Limits", derivatives.getPrerequisites().get(0).getName());
-            
+
             Concept limits = cm.findConceptByName("Limits");
             assertNotNull(limits);
             assertEquals(4, limits.getConfidence());
             assertEquals(0, limits.getPrerequisites().size());
-            
+
             Concept functions = cm.findConceptByName("Functions");
             assertNotNull(functions);
             assertEquals(5, functions.getConfidence());
