@@ -49,8 +49,11 @@ public class ConceptListPanel extends JPanel implements ActionListener {
         addButton.addActionListener(this);
         JButton linkButton = new JButton("Link Concepts");
         linkButton.addActionListener(this);
+        JButton viewPrereqButton = new JButton("View Prerequisites");
+        viewPrereqButton.addActionListener(this);
         buttonPanel.add(addButton);
         buttonPanel.add(linkButton);
+        buttonPanel.add(viewPrereqButton);
         add(buttonPanel, BorderLayout.SOUTH);
     }
 
@@ -61,6 +64,8 @@ public class ConceptListPanel extends JPanel implements ActionListener {
             handleAddConcept();
         } else if (e.getActionCommand().equals("Link Concepts")) {
             handleLinkConcepts();
+        } else if (e.getActionCommand().equals("View Prerequisites")) {
+            handleViewPrerequisites();
         }
     }
 
@@ -115,6 +120,29 @@ public class ConceptListPanel extends JPanel implements ActionListener {
         }
         parent.getConceptMap().linkConcepts(conceptName, prereqName);
         parent.refresh();
+    }
+
+    // EFFECTS: shows a dialog listing all prerequisites of the selected concept;
+    //          shows a warning if no concept is selected in the list
+    private void handleViewPrerequisites() {
+        String selected = getSelectedConcept();
+        if (selected == null) {
+            JOptionPane.showMessageDialog(parent, "Please select a concept from the list first.");
+            return;
+        }
+        model.Concept concept = parent.getConceptMap().findConceptByName(selected);
+        StringBuilder sb = new StringBuilder();
+        sb.append(concept.getName()).append(" (confidence: ").append(concept.getConfidence()).append(")\n\n");
+        if (concept.getPrerequisites().isEmpty()) {
+            sb.append("No prerequisites.");
+        } else {
+            sb.append("Prerequisites:\n");
+            for (model.Concept prereq : concept.getPrerequisites()) {
+                sb.append("- ").append(prereq.getName())
+                        .append(" (confidence: ").append(prereq.getConfidence()).append(")\n");
+            }
+        }
+        JOptionPane.showMessageDialog(parent, sb.toString(), "Prerequisites", JOptionPane.INFORMATION_MESSAGE);
     }
 
     // EFFECTS: returns an array of all concept names in the current concept map
