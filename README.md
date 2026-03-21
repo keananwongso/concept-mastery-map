@@ -19,3 +19,22 @@ I want to explore how representing learning as a connected progression can help 
 - As a user, I want to view a concept's prerequisites so I can see what topics it builds on
 - As a user, I want to be able to save my concept map to file so I can preserve my progress
 - As a user, I want to be able to load my concept map from file so I can continue from where I left off
+
+## Instructions for End User
+
+- You can view the panel that displays the concepts that have already been added to the
+  concept map by looking at the "Concepts" panel on the left side of the application.
+- You can generate the first required action related to the user story "adding multiple
+  concepts to a concept map" by clicking the "Add Concept" button in the left panel,
+  then entering a name and selecting a confidence level (1-5).
+- You can generate the second required action related to the user story "adding multiple
+  concepts to a concept map" by selecting a concept from the list and clicking
+  "View Prerequisites" to see all prerequisites of that concept.
+- You can locate the visual component by looking at the "Concept Graph" panel on the
+  right side of the application. Concepts are displayed as colour-coded circles
+  (red = low confidence, green = high confidence) arranged hierarchically, with lines
+  connecting concepts to their prerequisites.
+- You can save the state of my application by closing the application window, then
+  clicking "Yes" when prompted to save.
+- You can reload the state of my application by launching the application and clicking
+  "Yes" when prompted to load your saved concept map.

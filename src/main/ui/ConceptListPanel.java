@@ -159,7 +159,7 @@ public class ConceptListPanel extends JPanel implements ActionListener {
             JOptionPane.showMessageDialog(parent, "Please select a concept from the list first.");
             return;
         }
-        model.Concept concept = parent.getConceptMap().findConceptByName(selected);
+        Concept concept = parent.getConceptMap().findConceptByName(selected);
         StringBuilder sb = new StringBuilder();
         sb.append(concept.getName()).append(" (confidence: ").append(concept.getConfidence()).append(")\n\n");
         if (concept.getPrerequisites().isEmpty()) {
