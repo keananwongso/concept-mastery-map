@@ -47,7 +47,10 @@ public class ConceptListPanel extends JPanel implements ActionListener {
         buttonPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
         JButton addButton = new JButton("Add Concept");
         addButton.addActionListener(this);
+        JButton linkButton = new JButton("Link Concepts");
+        linkButton.addActionListener(this);
         buttonPanel.add(addButton);
+        buttonPanel.add(linkButton);
         add(buttonPanel, BorderLayout.SOUTH);
     }
 
@@ -56,6 +59,8 @@ public class ConceptListPanel extends JPanel implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         if (e.getActionCommand().equals("Add Concept")) {
             handleAddConcept();
+        } else if (e.getActionCommand().equals("Link Concepts")) {
+            handleLinkConcepts();
         }
     }
 
@@ -78,6 +83,48 @@ public class ConceptListPanel extends JPanel implements ActionListener {
         Concept concept = new Concept(name.trim(), Integer.parseInt(levelStr));
         parent.getConceptMap().addConcept(concept);
         parent.refresh();
+    }
+
+    // MODIFIES: parent's concept map
+    // EFFECTS: shows a single dialog with two dropdowns to select a concept and
+    //          its prerequisite, then links them in the concept map and refreshes;
+    //          does nothing if fewer than 2 concepts exist or user cancels
+    private void handleLinkConcepts() {
+        if (parent.getConceptMap().getNumberOfConcepts() < 2) {
+            JOptionPane.showMessageDialog(parent, "Need at least 2 concepts to link.");
+            return;
+        }
+        String[] names = getConceptNames();
+        JComboBox<String> conceptBox = new JComboBox<>(names);
+        JComboBox<String> prereqBox = new JComboBox<>(names);
+        JPanel panel = new JPanel(new GridLayout(2, 2, 5, 5));
+        panel.add(new JLabel("Concept:"));
+        panel.add(conceptBox);
+        panel.add(new JLabel("Prerequisite:"));
+        panel.add(prereqBox);
+        int result = JOptionPane.showConfirmDialog(parent, panel,
+                "Link Concepts", JOptionPane.OK_CANCEL_OPTION);
+        if (result != JOptionPane.OK_OPTION) {
+            return;
+        }
+        String conceptName = (String) conceptBox.getSelectedItem();
+        String prereqName = (String) prereqBox.getSelectedItem();
+        if (prereqName.equals(conceptName)) {
+            JOptionPane.showMessageDialog(parent, "A concept cannot be its own prerequisite.");
+            return;
+        }
+        parent.getConceptMap().linkConcepts(conceptName, prereqName);
+        parent.refresh();
+    }
+
+    // EFFECTS: returns an array of all concept names in the current concept map
+    private String[] getConceptNames() {
+        int size = parent.getConceptMap().getNumberOfConcepts();
+        String[] names = new String[size];
+        for (int i = 0; i < size; i++) {
+            names[i] = parent.getConceptMap().getAllConcepts().get(i).getName();
+        }
+        return names;
     }
 
     // MODIFIES: this
