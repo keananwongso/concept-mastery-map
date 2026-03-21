@@ -71,13 +71,13 @@ public class ConceptListPanel extends JPanel implements ActionListener {
 
     // MODIFIES: parent's concept map
     // EFFECTS: prompts user for a concept name and confidence level,
-    //          then adds the new concept to the concept map and refreshes the display
+    // then adds the new concept to the concept map and refreshes the display
     private void handleAddConcept() {
         String name = JOptionPane.showInputDialog(parent, "Enter concept name:");
         if (name == null || name.trim().isEmpty()) {
             return;
         }
-        String[] levels = {"1", "2", "3", "4", "5"};
+        String[] levels = { "1", "2", "3", "4", "5" };
         String levelStr = (String) JOptionPane.showInputDialog(parent,
                 "Select confidence level (1-5):",
                 "Confidence Level", JOptionPane.QUESTION_MESSAGE,
@@ -99,16 +99,9 @@ public class ConceptListPanel extends JPanel implements ActionListener {
             JOptionPane.showMessageDialog(parent, "Need at least 2 concepts to link.");
             return;
         }
-        String[] names = getConceptNames();
-        JComboBox<String> conceptBox = new JComboBox<>(names);
-        JComboBox<String> prereqBox = new JComboBox<>(names);
-        JPanel panel = new JPanel(new GridLayout(2, 2, 5, 5));
-        panel.add(new JLabel("Concept:"));
-        panel.add(conceptBox);
-        panel.add(new JLabel("Prerequisite:"));
-        panel.add(prereqBox);
-        int result = JOptionPane.showConfirmDialog(parent, panel,
-                "Link Concepts", JOptionPane.OK_CANCEL_OPTION);
+        JComboBox<String> conceptBox = new JComboBox<>(getConceptNames());
+        JComboBox<String> prereqBox = new JComboBox<>(getConceptNames());
+        int result = showLinkDialog(conceptBox, prereqBox);
         if (result != JOptionPane.OK_OPTION) {
             return;
         }
@@ -122,8 +115,20 @@ public class ConceptListPanel extends JPanel implements ActionListener {
         parent.refresh();
     }
 
+    // EFFECTS: builds and shows the link concepts dialog with two dropdowns;
+    //          returns the option the user selected (OK or CANCEL)
+    private int showLinkDialog(JComboBox<String> conceptBox, JComboBox<String> prereqBox) {
+        JPanel panel = new JPanel(new GridLayout(2, 2, 5, 5));
+        panel.add(new JLabel("Concept:"));
+        panel.add(conceptBox);
+        panel.add(new JLabel("Prerequisite:"));
+        panel.add(prereqBox);
+        return JOptionPane.showConfirmDialog(parent, panel,
+                "Link Concepts", JOptionPane.OK_CANCEL_OPTION);
+    }
+
     // EFFECTS: shows a dialog listing all prerequisites of the selected concept;
-    //          shows a warning if no concept is selected in the list
+    // shows a warning if no concept is selected in the list
     private void handleViewPrerequisites() {
         String selected = getSelectedConcept();
         if (selected == null) {
@@ -164,7 +169,8 @@ public class ConceptListPanel extends JPanel implements ActionListener {
         }
     }
 
-    // EFFECTS: returns the currently selected concept name, or null if none selected
+    // EFFECTS: returns the currently selected concept name, or null if none
+    // selected
     public String getSelectedConcept() {
         return conceptList.getSelectedValue();
     }

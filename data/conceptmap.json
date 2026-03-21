@@ -1,0 +1,42 @@
+{"concepts": [
+    {
+        "prerequisites": [],
+        "confidence": 3,
+        "name": "calc1"
+    },
+    {
+        "prerequisites": ["calc1"],
+        "confidence": 5,
+        "name": "calc2"
+    },
+    {
+        "prerequisites": [
+            "calc2",
+            "calc1",
+            "calc1",
+            "algebra3"
+        ],
+        "confidence": 4,
+        "name": "calc3"
+    },
+    {
+        "prerequisites": ["calc2"],
+        "confidence": 1,
+        "name": "algebra"
+    },
+    {
+        "prerequisites": ["calc3"],
+        "confidence": 2,
+        "name": "algebra2"
+    },
+    {
+        "prerequisites": [],
+        "confidence": 1,
+        "name": "algebra3"
+    },
+    {
+        "prerequisites": ["calc1"],
+        "confidence": 1,
+        "name": "67"
+    }
+]}

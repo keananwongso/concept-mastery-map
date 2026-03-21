@@ -24,6 +24,7 @@ public class ConceptMapUI extends JFrame {
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
     private ConceptListPanel conceptListPanel;
+    private GraphPanel graphPanel;
 
     // EFFECTS: constructs and displays the Concept Mastery Map GUI
     public ConceptMapUI() {
@@ -93,13 +94,16 @@ public class ConceptMapUI extends JFrame {
     // EFFECTS: creates and adds all panels to the frame
     private void initializePanels() {
         conceptListPanel = new ConceptListPanel(this);
+        graphPanel = new GraphPanel(conceptMap);
         add(conceptListPanel, BorderLayout.WEST);
+        add(graphPanel, BorderLayout.CENTER);
     }
 
     // MODIFIES: this
     // EFFECTS: refreshes all panels to reflect current concept map state
     public void refresh() {
         conceptListPanel.refresh();
+        graphPanel.refresh();
     }
 
     // EFFECTS: returns the current concept map
