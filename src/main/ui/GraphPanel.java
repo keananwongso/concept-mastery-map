@@ -188,7 +188,7 @@ public class GraphPanel extends JPanel {
         FontMetrics fm = g2d.getFontMetrics();
         String name = concept.getName();
         if (fm.stringWidth(name) > NODE_RADIUS * 2 - LABEL_PADDING) {
-            name = name.substring(0, Math.max(1, NODE_RADIUS * 2 / fm.charWidth('a'))) + "..";
+            name = name.substring(0, Math.max(1, NODE_RADIUS * 2 / fm.charWidth('a')));
         }
         g2d.drawString(name, x - fm.stringWidth(name) / 2, y - LABEL_NAME_OFFSET);
         g2d.setFont(new Font("SansSerif", Font.PLAIN, FONT_SIZE_SMALL));
