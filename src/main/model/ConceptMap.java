@@ -26,6 +26,7 @@ public class ConceptMap {
         Concept toRemove = findConceptByName(name);
         if (toRemove != null) {
             concepts.remove(toRemove);
+            EventLog.getInstance().logEvent(new Event("Concept removed: " + name));
         }
     }
 
