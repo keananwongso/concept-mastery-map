@@ -17,6 +17,7 @@ public class ConceptMap {
     // EFFECTS: adds the given concept to the map
     public void addConcept(Concept concept) {
         concepts.add(concept);
+        EventLog.getInstance().logEvent(new Event("Concept added: " + concept.getName()));
     }
 
     // MODIFIES: this
