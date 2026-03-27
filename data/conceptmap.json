@@ -1,42 +1,71 @@
 {"concepts": [
     {
         "prerequisites": [],
-        "confidence": 3,
-        "name": "calc1"
-    },
-    {
-        "prerequisites": ["calc1"],
         "confidence": 5,
-        "name": "calc2"
-    },
-    {
-        "prerequisites": [
-            "calc2",
-            "calc1",
-            "calc1",
-            "algebra3"
-        ],
-        "confidence": 4,
-        "name": "calc3"
-    },
-    {
-        "prerequisites": ["calc2"],
-        "confidence": 1,
-        "name": "algebra"
-    },
-    {
-        "prerequisites": ["calc3"],
-        "confidence": 2,
-        "name": "algebra2"
+        "name": "Variables & Types"
     },
     {
         "prerequisites": [],
-        "confidence": 1,
-        "name": "algebra3"
+        "confidence": 5,
+        "name": "Conditionals"
     },
     {
-        "prerequisites": ["calc1"],
+        "prerequisites": [
+            "Variables & Types",
+            "Conditionals"
+        ],
+        "confidence": 4,
+        "name": "Loops"
+    },
+    {
+        "prerequisites": ["Loops"],
+        "confidence": 4,
+        "name": "Arrays"
+    },
+    {
+        "prerequisites": ["Arrays"],
+        "confidence": 3,
+        "name": "Object-Oriented Programming"
+    },
+    {
+        "prerequisites": ["Object-Oriented Programming"],
+        "confidence": 3,
+        "name": "Inheritance & Polymorphism"
+    },
+    {
+        "prerequisites": ["Object-Oriented Programming"],
+        "confidence": 2,
+        "name": "Data Structures"
+    },
+    {
+        "prerequisites": ["Data Structures"],
+        "confidence": 2,
+        "name": "Recursion"
+    },
+    {
+        "prerequisites": [
+            "Data Structures",
+            "Recursion"
+        ],
         "confidence": 1,
-        "name": "67"
+        "name": "Sorting Algorithms"
+    },
+    {
+        "prerequisites": ["Data Structures"],
+        "confidence": 2,
+        "name": "Linked Lists"
+    },
+    {
+        "prerequisites": [
+            "Linked Lists",
+            "Recursion"
+        ],
+        "confidence": 1,
+        "name": "Trees & Graphs"
+    },
+    {
+        "prerequisites": ["Object-Oriented Programming"],
+        "confidence": 3,
+        "name": "Exception Handling"
     }
 ]}

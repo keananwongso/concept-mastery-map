@@ -38,3 +38,28 @@ I want to explore how representing learning as a connected progression can help 
   clicking "Yes" when prompted to save.
 - You can reload the state of my application by launching the application and clicking
   "Yes" when prompted to load your saved concept map.
+
+## Phase 4: Task 2
+
+Sample event log output from a session:
+
+```
+Event Log:
+Thu Mar 26 17:23:03 PDT 2026
+Concept added: algebra
+
+Thu Mar 26 17:23:06 PDT 2026
+Concept added: calc
+
+Thu Mar 26 17:23:09 PDT 2026
+Concept added: integrals
+
+Thu Mar 26 17:23:13 PDT 2026
+Linked calc to prerequisite algebra
+
+Thu Mar 26 17:23:17 PDT 2026
+Linked integrals to prerequisite calc
+
+Thu Mar 26 17:23:25 PDT 2026
+Concept removed: algebra
+```

@@ -117,8 +117,10 @@ public class ConceptMapUI extends JFrame {
 
     // EFFECTS: prints all events in the event log to the console
     private void printLog() {
+        System.out.println("\nEvent Log:");
         for (Event event : EventLog.getInstance()) {
             System.out.println(event);
+            System.out.println();
         }
     }
 }
