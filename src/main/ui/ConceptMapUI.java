@@ -2,6 +2,8 @@ package ui;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.ConceptMap;
+import model.Event;
+import model.EventLog;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
@@ -51,6 +53,7 @@ public class ConceptMapUI extends JFrame {
             @Override
             public void windowClosing(WindowEvent e) {
                 promptSave();
+                printLog();
                 System.exit(0);
             }
         });
@@ -110,5 +113,12 @@ public class ConceptMapUI extends JFrame {
     // EFFECTS: returns the current concept map
     public ConceptMap getConceptMap() {
         return conceptMap;
+    }
+
+    // EFFECTS: prints all events in the event log to the console
+    private void printLog() {
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event);
+        }
     }
 }
