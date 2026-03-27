@@ -66,6 +66,7 @@ public class ConceptMap {
 
         if (concept != null && prereq != null) {
             concept.addPrerequisite(prereq);
+            EventLog.getInstance().logEvent(new Event("Linked " + conceptName + " to prerequisite " + prereqName));
         }
     }
 
