@@ -2,6 +2,9 @@ package ui;
 
 import model.Concept;
 import model.ConceptMap;
+import model.Event;
+import model.EventLog;
+
 import java.util.Scanner;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
@@ -44,6 +47,7 @@ public class ConceptMapApp {
             }
         }
 
+        printLog();
         System.out.println("\nGoodbye!");
     }
 
@@ -196,6 +200,15 @@ public class ConceptMapApp {
             System.out.println("Loaded concept map from " + JSON_STORE);
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+
+    // EFFECTS: prints all events in the event log to the console
+    private void printLog() {
+        System.out.println("\nEvent Log:");
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event);
+            System.out.println();
         }
     }
 }
