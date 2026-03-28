@@ -63,3 +63,11 @@ Linked integrals to prerequisite calc
 Thu Mar 26 17:23:25 PDT 2026
 Concept removed: algebra
 ```
+
+## Phase 4: Task 3
+
+If I had more time, I would extract a `ConceptMapManager` class to handle the `ConceptMap` and all persistence operations. Currently, both `ConceptMapUI` and `ConceptMapApp` duplicate this logic, each has its own `ConceptMap`, `JsonReader`, and `JsonWriter`. A shared manager class would eliminate this duplication and improve testability. The tradeoff is adding another layer to a small project, but the cleaner separation would be worth it.
+
+I would also reduce the coupling between `ConceptListPanel` and `ConceptMapUI`. Right now, the panel depends directly on its parent frame and calls methods such as `getConceptMap()` and `refresh()`. If I had more time, I would change this so the panel only depends on a small interface with the few methods it actually needs. This would make the panel easier to reuse, easier to test, and would make the overall design cleaner.
+
+
