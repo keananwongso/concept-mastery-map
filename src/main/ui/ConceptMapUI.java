@@ -83,15 +83,28 @@ public class ConceptMapUI extends JFrame {
                 "Would you like to save your concept map?",
                 "Save Concept Map", JOptionPane.YES_NO_OPTION);
         if (choice == JOptionPane.YES_OPTION) {
-            try {
-                jsonWriter.open();
-                jsonWriter.write(conceptMap);
-                jsonWriter.close();
-                JOptionPane.showMessageDialog(this, "Concept map saved successfully!");
-            } catch (FileNotFoundException e) {
-                JOptionPane.showMessageDialog(this, "Could not save to: " + JSON_STORE);
-            }
+            save();
         }
+    }
+
+    // EFFECTS: saves the concept map to JSON_STORE;
+    //          shows a success or error message
+    public void save() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(conceptMap);
+            jsonWriter.close();
+            JOptionPane.showMessageDialog(this, "Concept map saved successfully!");
+        } catch (FileNotFoundException e) {
+            JOptionPane.showMessageDialog(this, "Could not save to: " + JSON_STORE);
+        }
+    }
+
+    // EFFECTS: saves the concept map, prints the event log, and exits
+    public void saveAndQuit() {
+        save();
+        printLog();
+        System.exit(0);
     }
 
     // MODIFIES: this

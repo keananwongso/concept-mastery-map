@@ -53,10 +53,16 @@ public class ConceptListPanel extends JPanel implements ActionListener {
         viewPrereqButton.addActionListener(this);
         JButton deleteButton = new JButton("Delete Concept");
         deleteButton.addActionListener(this);
+        JButton saveButton = new JButton("Save");
+        saveButton.addActionListener(this);
+        JButton saveQuitButton = new JButton("Save & Quit");
+        saveQuitButton.addActionListener(this);
         buttonPanel.add(addButton);
         buttonPanel.add(deleteButton);
         buttonPanel.add(linkButton);
         buttonPanel.add(viewPrereqButton);
+        buttonPanel.add(saveButton);
+        buttonPanel.add(saveQuitButton);
         add(buttonPanel, BorderLayout.SOUTH);
     }
 
@@ -71,6 +77,10 @@ public class ConceptListPanel extends JPanel implements ActionListener {
             handleViewPrerequisites();
         } else if (e.getActionCommand().equals("Delete Concept")) {
             handleDeleteConcept();
+        } else if (e.getActionCommand().equals("Save")) {
+            parent.save();
+        } else if (e.getActionCommand().equals("Save & Quit")) {
+            parent.saveAndQuit();
         }
     }
 
